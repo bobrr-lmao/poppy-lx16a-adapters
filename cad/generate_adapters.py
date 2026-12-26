@@ -23,7 +23,9 @@ import trimesh
 
 DEFAULT_OUT_DIR = Path(__file__).resolve().parent.parent / "stl"
 
-m3d.set_circular_segments(48)
+CIRCULAR_SEGMENTS = 48
+if hasattr(m3d, "set_circular_segments"):
+    m3d.set_circular_segments(CIRCULAR_SEGMENTS)
 
 EPS = 0.25  # Boolean overshoot to prevent coplanar faces.
 
@@ -139,15 +141,15 @@ def box(x0: float, x1: float, y0: float, y1: float, z0: float, z1: float) -> m3d
 
 
 def cyl_z(cx: float, cy: float, r: float, z0: float, z1: float) -> m3d.Manifold:
-    return m3d.Manifold.cylinder(z1 - z0, r, r).translate([cx, cy, z0])
+    return m3d.Manifold.cylinder(z1 - z0, r, r, CIRCULAR_SEGMENTS).translate([cx, cy, z0])
 
 
 def cyl_x(x0: float, x1: float, cy: float, cz: float, r: float) -> m3d.Manifold:
-    return m3d.Manifold.cylinder(x1 - x0, r, r).rotate([0.0, 90.0, 0.0]).translate([x0, cy, cz])
+    return m3d.Manifold.cylinder(x1 - x0, r, r, CIRCULAR_SEGMENTS).rotate([0.0, 90.0, 0.0]).translate([x0, cy, cz])
 
 
 def cyl_y(cx: float, y0: float, y1: float, cz: float, r: float) -> m3d.Manifold:
-    return m3d.Manifold.cylinder(y1 - y0, r, r).rotate([-90.0, 0.0, 0.0]).translate([cx, y0, cz])
+    return m3d.Manifold.cylinder(y1 - y0, r, r, CIRCULAR_SEGMENTS).rotate([-90.0, 0.0, 0.0]).translate([cx, y0, cz])
 
 
 def slot_z(
