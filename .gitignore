@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Temporary / local CAD & slicer artifacts
+*.log
+*.pkl
+*.tmp
+*.bak
+*.gcode
+*.gcode.3mf
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
